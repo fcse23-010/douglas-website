@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In Loving Memory of Douglas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0e6 0%, #e8d9c5 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #4a4a4a;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Main profile photo */
+        .profile-photo {
+            width: 300px;
+            height: 300px;
+            margin: 30px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #b9936c 0%, #d4b48c 100%);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Video section */
+        .video-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: #000;
+            aspect-ratio: 16/9;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-caption {
+            margin-top: 15px;
+            color: #8b5a2b;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        /* Photo gallery */
+        .gallery-section {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #8b5a2b;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 300;
+            border-bottom: 2px solid #d4b48c;
+            padding-bottom: 15px;
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #b9936c 0%, #d4b48c 100%);
+            position: relative;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            background: white;
+            color: #8b5a2b;
+            font-weight: 500;
+            border-top: 2px solid #f0e4d5;
+        }
+
+        .photo-count {
+            text-align: center;
+            color: #b9936c;
+            font-size: 1.1em;
+            margin-top: -20px;
+            margin-bottom: 30px;
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            margin: 40px 0;
+            backdrop-filter: blur(5px);
+            animation: slideUp 1.5s ease-out;
+        }
+
+        .message h2 {
+            color: #8b5a2b;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 2px solid #e0c9b1;
+            padding-bottom: 10px;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .tribute {
+            font-style: italic;
+            font-size: 1.3em;
+            color: #5d3a1a;
+            text-align: center;
+            padding: 20px;
+            background: #f9f3ea;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .dates {
+            text-align: center;
+            font-size: 1.3em;
+            color: #8b5a2b;
+            margin: 30px 0;
+            padding: 20px;
+            border-top: 2px dashed #d4b48c;
+            border-bottom: 2px dashed #d4b48c;
+        }
+
+        .memories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .memory-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .memory-card .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .memory-card h3 {
+            color: #8b5a2b;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 1.1em;
+            border-top: 1px solid #d4b48c;
+        }
+
+        .paw-prints {
+            font-size: 2em;
+            color: #b9936c;
+            margin: 20px 0;
+            letter-spacing: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .gallery-image {
+                height: 220px;
+            }
+            
+            .message {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>In Loving Memory</h1>
+            <div class="subtitle">Forever in our hearts</div>
+            <div class="paw-prints">🐾 🐾 🐾</div>
+        </div>
+
+        <!-- Profile Photo -->
+        <div class="profile-photo">
+            <!-- Replace 'douglas-profile.jpg' with your profile photo -->
+            <img src="douglas3.jpg" alt="Douglas" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:8em;color:white;>🐕</span></div>';">
+        </div>
+
+        <div class="dates">
+            <strong>Douglas</strong><br>
+            A Life of Love: 4 Beautiful Years
+        </div>
+
+        <!-- Video Section -->
+        <div class="video-section">
+            <h2 class="section-title">A Special Memory</h2>
+            <div class="video-container">
+                <!-- Replace 'douglas-video.mp4' with your video file -->
+                <video controls poster="video-poster.jpg">
+                    <source src="VID-20260304-WA0107.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="video-caption">
+                Beautiful moments with Douglas
+            </div>
+        </div>
+
+        <!-- Photo Gallery - 7 Photos -->
+        <div class="gallery-section">
+            <h2 class="section-title">Our Favorite Photos of Douglas</h2>
+            <div class="photo-count">Some precious memories</div>
+            
+            <div class="photo-gallery">
+                <!-- Photo 1 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas8.jpg" alt="Douglas - Photo 1" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Happy days with Douglas
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas2.png" alt="Douglas - Photo 2" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Always smiling
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas18.jpg" alt="Douglas - Photo 3" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Our playful boy
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas22.jpg" alt="Douglas - Photo 4" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Sweet moments
+                    </div>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas12.jpg" alt="Douglas - Photo 5" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Adventures together
+                    </div>
+                </div>
+
+                <!-- Photo 6 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas1.png" alt="Douglas - Photo 6" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        So loved
+                    </div>
+                </div>
+
+                <!-- Photo 7 -->
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="douglas4.jpg" alt="Douglas - Photo 7" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=display:flex;align-items:center;justify-content:center;height:100%;><span style=font-size:4em;color:white;>🐕</span></div>';">
+                    </div>
+                    <div class="gallery-caption">
+                        Forever in our hearts
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="message">
+            <h2>Our Beloved Douglas</h2>
+            <p>Four years wasn't nearly enough time with you, sweet boy. In those precious years, you filled our lives with more joy, love, and happy memories than we could have ever imagined.</p>
+            
+            <div class="tribute">
+                "The pain of losing you is a reminder of how deeply we loved you.<br>
+                And oh, how we loved you, Douglas."
+            </div>
+
+            <p>You came into our lives as a playful puppy and quickly became so much more - a loyal friend, a source of comfort, and a constant reminder of life's simple joys. Your wagging tail could light up any room, and your unconditional love made every day brighter.</p>
+        </div>
+
+        <div class="memories">
+            <div class="memory-card">
+                <div class="emoji">🦴</div>
+                <h3>Playful Spirit</h3>
+                <p>Always ready for a game of fetch, with boundless energy and joy</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="emoji">❤️</div>
+                <h3>Loyal Friend</h3>
+                <p>By our side through everything, offering comfort and love</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="emoji">🌳</div>
+                <h3>Adventures</h3>
+                <p>Exploring the world with curiosity and excitement</p>
+            </div>
+
+            <div class="memory-card">
+                <div class="emoji">☀️</div>
+                <h3>Sunny Days</h3>
+                <p>Lazy afternoons in the sun, belly rubs, and peaceful naps</p>
+            </div>
+        </div>
+
+        <div class="message">
+            <h2>A Letter to Douglas</h2>
+            <p>Dear Douglas,</p>
+            <p>Though you left us far too soon at just 4 years old, the impact you made in that time will last forever. You taught us about unconditional love, about living in the moment, about finding joy in simple things like a walk in the park or a favorite treat.</p>
+            <p>The house feels quieter without your paws clicking on the floor, without your excited barks when we come home. But in the quiet moments, we can still feel your presence - in the warm spot by the window where you loved to nap, in the jingle of your favorite toy, in the memories that make us smile through our tears.</p>
+            <p>Run free now, sweet boy. Chase all the squirrels, nap in endless sunny spots, and know that you were, and always will be, deeply loved.</p>
+            <p style="text-align: right; margin-top: 30px;">Forever yours,<br>Your Family</p>
+        </div>
+
+        <div class="footer">
+            <div class="paw-prints">🐾</div>
+            <p>In loving memory of Douglas<br>Born with a heart full of love - Left with hearts full of memories</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">Always in our thoughts, forever in our hearts</p>
+        </div>
+    </div>
+</body>
+</html>
